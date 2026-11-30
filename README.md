@@ -43,26 +43,6 @@ Nguồn câu hỏi: `nguon/On_thi_Mang_may_tinh_Chuong_1-5.docx`. Nguồn cẩm 
 └── tools/                  parse_docx.py • build_data.py • parse_handbook.py • verify_calc.py • parsed_raw.json
 ```
 Mọi đường dẫn trong `index.html` đều là đường dẫn tương đối (`./css/…`, `./js/…`, `./data/…`) và đúng chữ hoa/thường theo tên file thực tế (toàn bộ tên file viết thường).
-
-## Đẩy lên GitHub để chạy trên github.io
-1. Đăng nhập GitHub → **New repository** → đặt tên (vd `mang-may-tinh-on-thi`) → **Public** → Create.
-2. Tải mã nguồn lên — chọn một trong hai cách:
-   - **Giao diện web:** *Add file → Upload files*, kéo thả **toàn bộ nội dung bên trong thư mục** (không kéo file .zip; `index.html` phải nằm ở gốc repo, kể cả thư mục `css`, `js`, `data`, và file `.nojekyll`) → *Commit changes*.
-   - **Dòng lệnh** (trong thư mục đã giải nén):
-     ```bash
-     git init
-     git add .
-     git commit -m "On thi Mang may tinh"
-     git branch -M main
-     git remote add origin https://github.com/<tên-tài-khoản>/<tên-repo>.git
-     git push -u origin main
-     ```
-3. Vào **Settings → Pages** → *Build and deployment* → Source: **Deploy from a branch** → Branch: **main**, thư mục **/(root)** → **Save**.
-4. Đợi khoảng 1–2 phút, mở `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
-
-Lưu ý: tiến độ lưu trong trình duyệt của từng thiết bị (dùng “Sao lưu / Nhập dữ liệu” để chuyển máy). Sau khi cập nhật code, nhấn Ctrl + F5 để tải lại bản mới.
-
-## Cập nhật nội dung
 - Câu hỏi: sửa file Word rồi chạy `python tools/parse_docx.py` → `python tools/build_data.py` (cần `pip install python-docx`).
 - Cẩm nang: thay file Word trong `nguon/` rồi chạy `python tools/parse_handbook.py`; kiểm tra đủ chữ so với Word bằng `python tools/parse_handbook.py --verify`.
 - Thêm giải thích cho câu: `data/explanations.js` — `"C4_038": "…"`.
