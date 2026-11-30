@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MMT EXAM — Ôn thi Mạng máy tính</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <div>
+        <div class="brand-title">MMT EXAM</div>
+        <div class="brand-sub">Ôn thi Mạng máy tính</div>
+      </div>
+    </div>
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item" data-nav="dashboard" onclick="UI.go('dashboard')">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Trang chủ</span>
+      </li>
+      <li class="nav-item" data-nav="exam-setup" onclick="UI.go('exam-setup')">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg><span>Thi thử / Luyện tập</span>
+      </li>
+      <li class="nav-item" data-nav="quick" onclick="UI.quickPractice()">
+        <svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg><span>Luyện nhanh 20 câu</span>
+      </li>
+      <li class="nav-item" data-nav="handbook" onclick="UI.openHandbook()">
+        <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span>Cẩm nang từng chương</span>
+      </li>
+      <li class="nav-item" data-nav="bank" onclick="UI.go('bank')">
+        <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg><span>Ngân hàng câu hỏi</span>
+      </li>
+      <li class="nav-item" data-nav="mistakes" onclick="UI.go('mistakes')">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span>Sổ tay câu sai</span>
+        <span class="nav-badge" id="badge-mistakes">0</span>
+      </li>
+      <li class="nav-item" data-nav="history" onclick="UI.go('history')">
+        <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg><span>Lịch sử bài thi</span>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div id="footer-count">—</div>
+      <div style="margin-top:4px;opacity:.7">Nguồn: Giáo trình Mạng máy tính 2025 • Chương 1–5</div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <div class="topbar">
+      <div class="view-title" id="page-title">Bảng điều khiển</div>
+      <div class="top-actions">
+        <input type="file" id="import-input" accept=".json" style="display:none" onchange="UI.importBackup(event)">
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-input').click()">Nhập dữ liệu</button>
+        <button class="btn btn-secondary btn-sm" onclick="UI.exportBackup()">Sao lưu</button>
+        <button class="btn btn-outline btn-sm" onclick="UI.confirmReset()">Đặt lại</button>
+      </div>
+    </div>
+
+    <!-- 1. DASHBOARD -->
+    <section id="view-dashboard" class="view-panel">
+      <div class="card resume-banner" id="resume-banner">
+        <div>
+          <strong style="color:#fbbf24">Bạn có một bài đang làm dở</strong>
+          <div id="resume-desc" style="font-size:.85rem;color:var(--muted);margin-top:4px"></div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline btn-sm" onclick="UI.discardSession()">Bỏ bài này</button>
+          <button class="btn btn-primary btn-sm" onclick="UI.resumeSession()">Tiếp tục làm</button>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card stat-box"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H6v-2h6v2zm4-4H6v-2h10v2zm0-4H6V7h10v2z"/></svg></div>
+          <div><div class="stat-val" id="stat-total">0</div><div class="stat-lbl" id="stat-total-lbl">Câu hỏi trong ngân hàng</div></div></div>
+        <div class="card stat-box"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+          <div><div class="stat-val" id="stat-acc">0%</div><div class="stat-lbl">Tỉ lệ trả lời đúng (mọi lần làm)</div></div></div>
+        <div class="card stat-box"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div><div class="stat-val" id="stat-high">--</div><div class="stat-lbl">Điểm thi thử cao nhất</div></div></div>
+        <div class="card stat-box"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5z"/></svg></div>
+          <div><div class="stat-val" id="stat-mistakes">0</div><div class="stat-lbl">Câu sai cần ôn</div></div></div>
+      </div>
+      <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg,#131d31,#1e293b);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+        <div>
+          <h2 style="font-size:1.25rem;margin-bottom:6px">Sẵn sàng thi thử môn Mạng máy tính?</h2>
+          <p style="color:var(--muted);font-size:.9rem">297 câu trắc nghiệm Chương 1–5 (Nhận biết • Thông hiểu • Vận dụng) kèm Cẩm nang kiến thức từng chương để tra cứu trước khi làm bài.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-secondary" onclick="UI.openHandbook()">Mở cẩm nang</button>
+          <button class="btn btn-secondary" onclick="UI.quickPractice()">Luyện nhanh 20 câu</button>
+          <button class="btn btn-primary" onclick="UI.go('exam-setup')">Vào phòng thi thử</button>
+        </div>
+      </div>
+      <h3 style="margin-bottom:14px;font-size:1.05rem">Tiến độ ôn tập 5 chương</h3>
+      <div class="grid-2" id="dash-chapters"></div>
+    </section>
+
+    <!-- 2. CẤU HÌNH ĐỀ -->
+    <section id="view-exam-setup" class="view-panel">
+      <div class="card" style="max-width:700px;margin:0 auto">
+        <h2 style="font-size:1.3rem;margin-bottom:20px">Cấu hình đề thi & luyện tập</h2>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div>
+            <label class="setup-label">Phạm vi kiến thức</label>
+            <select id="cfg-scope" class="field" style="width:100%" onchange="UI.updateSetupInfo()"></select>
+            <div id="cfg-scope-info" style="font-size:.8rem;color:var(--muted);margin-top:6px"></div>
+          </div>
+          <div>
+            <label class="setup-label">Mức độ câu hỏi</label>
+            <select id="cfg-level" class="field" style="width:100%" onchange="UI.updateSetupInfo()">
+              <option value="0">Tất cả mức độ</option>
+              <option value="1">Nhận biết</option>
+              <option value="2">Thông hiểu</option>
+              <option value="3">Vận dụng / Bài tập</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div>
+              <label class="setup-label">Số lượng câu hỏi</label>
+              <select id="cfg-count" class="field" style="width:100%">
+                <option value="15">15 câu (khởi động)</option>
+                <option value="20">20 câu</option>
+                <option value="40" selected>40 câu (tiêu chuẩn)</option>
+                <option value="50">50 câu</option>
+                <option value="60">60 câu</option>
+                <option value="100">100 câu</option>
+                <option value="200">200 câu</option>
+                <option value="0">Tất cả câu trong phạm vi</option>
+              </select>
+            </div>
+            <div>
+              <label class="setup-label">Thời gian (chỉ khi thi thử)</label>
+              <select id="cfg-time" class="field" style="width:100%">
+                <option value="15">15 phút</option>
+                <option value="30">30 phút</option>
+                <option value="45" selected>45 phút</option>
+                <option value="60">60 phút</option>
+                <option value="90">90 phút</option>
+                <option value="120">120 phút</option>
+                <option value="180">180 phút</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:24px;flex-wrap:wrap">
+            <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer"><input type="checkbox" id="cfg-shuffle-q" checked> Xáo trộn câu hỏi</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer"><input type="checkbox" id="cfg-shuffle-o" checked> Xáo trộn đáp án</label>
+          </div>
+          <div style="font-size:.78rem;color:var(--muted);line-height:1.5">Những câu có phương án kiểu “Cả A, B, C”, “A và B”… sẽ tự động giữ nguyên thứ tự đáp án để không bị sai nghĩa.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <button class="btn btn-secondary" style="padding:14px" onclick="UI.startFromSetup(true)">Luyện tập (có đáp án ngay)</button>
+            <button class="btn btn-primary" style="padding:14px" onclick="UI.startFromSetup(false)">Thi thử (tính giờ)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PHÒNG THI -->
+    <section id="view-exam-active" class="view-panel" style="padding:16px 24px">
+      <div class="exam-wrapper">
+        <div class="exam-main">
+          <div class="exam-header">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <span id="exam-mode-badge" class="q-badge">THI THỬ</span>
+              <span id="exam-title" style="font-size:.92rem;font-weight:600"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+              <label id="autocheck-wrap" style="display:none;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);cursor:pointer">
+                <input type="checkbox" id="chk-autocheck" onchange="UI.setAutoCheck(this.checked)"> Tự hiện đáp án khi chọn
+              </label>
+              <span class="kbd-hint" title="1-4 hoặc A-D: chọn • ← →: chuyển câu • F: gắn cờ • Space: kiểm tra (luyện tập)">A-D / ← → / F</span>
+              <div id="timer-box" class="timer-display"><span>⏱</span><span id="timer-val">00:00</span></div>
+            </div>
+          </div>
+          <div class="exam-body" id="exam-body">
+            <div class="q-meta">
+              <span class="q-badge" id="q-number"></span>
+              <span class="q-badge warn" id="q-chapter"></span>
+              <span class="q-badge lv" id="q-level"></span>
+              <span class="q-badge mute" id="q-id"></span>
+              <span class="q-badge" id="q-multi" style="display:none">Chọn nhiều đáp án</span>
+              <button class="btn btn-outline btn-sm" id="btn-flag" style="margin-left:auto" onclick="UI.toggleFlag()">⚑ Gắn cờ (F)</button>
+            </div>
+            <div class="q-text" id="q-text"></div>
+            <img class="q-image" id="q-image" alt="" style="display:none">
+            <div class="options-group" id="q-options"></div>
+            <div class="note-box" id="q-note" style="display:none"></div>
+            <div class="explanation-box" id="q-feedback">
+              <div class="exp-title">Đáp án & đối chiếu</div>
+              <div class="exp-desc" id="q-feedback-text"></div>
+            </div>
+          </div>
+          <div class="exam-footer">
+            <button class="btn btn-secondary btn-sm" id="btn-prev" onclick="UI.nav(-1)">← Câu trước</button>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-secondary btn-sm" id="btn-check" style="display:none" onclick="UI.checkCurrent()">Kiểm tra đáp án (Space)</button>
+              <button class="btn btn-primary btn-sm" id="btn-next" onclick="UI.nav(1)">Câu tiếp →</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-outline btn-sm" id="btn-exit-review" style="display:none" onclick="UI.exitReview()">Thoát xem lại</button>
+              <button class="btn btn-danger btn-sm" id="btn-submit" onclick="UI.promptSubmit()">Nộp bài</button>
+            </div>
+          </div>
+        </div>
+        <div class="exam-sidebar">
+          <div class="exam-sidebar-header"><span>Bảng điều hướng</span><span id="palette-counter" style="font-size:.8rem;font-weight:400;color:var(--muted)"></span></div>
+          <div class="palette-filter-bar">
+            <button class="filter-chip active" data-flt="all" onclick="UI.setPaletteFilter('all')">Tất cả</button>
+            <button class="filter-chip" data-flt="unanswered" onclick="UI.setPaletteFilter('unanswered')">Chưa làm</button>
+            <button class="filter-chip" data-flt="flagged" onclick="UI.setPaletteFilter('flagged')">Gắn cờ</button>
+            <button class="filter-chip" data-flt="wrong" id="flt-wrong" style="display:none" onclick="UI.setPaletteFilter('wrong')">Sai</button>
+          </div>
+          <div class="palette-grid" id="palette"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KẾT QUẢ -->
+    <section id="view-exam-result" class="view-panel">
+      <div class="result-score-banner">
+        <h2 style="font-size:1.4rem;color:#fff">KẾT QUẢ BÀI LÀM</h2>
+        <div class="score-big" id="res-score">0</div>
+        <div style="font-size:1.1rem;font-weight:600;color:#e2e8f0" id="res-eval"></div>
+        <div class="result-stats-row">
+          <div class="res-pill">Thời gian: <span id="res-time"></span></div>
+          <div class="res-pill">Đúng: <span id="res-correct" style="color:var(--success)"></span></div>
+          <div class="res-pill">Sai: <span id="res-wrong" style="color:var(--danger)"></span></div>
+          <div class="res-pill">Bỏ trống: <span id="res-blank" style="color:var(--warning)"></span></div>
+          <div class="res-pill">Chính xác: <span id="res-acc"></span></div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-secondary" onclick="UI.go('history')">Lịch sử thi</button>
+          <button class="btn btn-primary" onclick="UI.reviewCurrent()">Xem lại chi tiết</button>
+          <button class="btn btn-outline" onclick="UI.go('exam-setup')">Làm đề mới</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẨM NANG -->
+    <section id="view-handbook" class="view-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+        <h2 style="font-size:1.3rem">Cẩm nang ôn thi</h2>
+        <input id="hb-search" class="search-input" style="min-width:260px" placeholder="Tìm trong cẩm nang (vd: hamming, vlsm, csma)…" oninput="UI.hbSearch()">
+      </div>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Cẩm nang kiến thức Chương 1–5 (nguyên văn): tổng quan, định nghĩa, nguyên lý, công thức, bảng so sánh, bẫy trắc nghiệm và checklist.</p>
+      <div class="hb-tabs" id="hb-tabs"></div>
+      <div id="hb-content"></div>
+    </section>
+
+    <!-- 5. NGÂN HÀNG CÂU HỎI -->
+    <section id="view-bank" class="view-panel">
+      <h2 style="font-size:1.3rem;margin-bottom:6px">Ngân hàng câu hỏi Chương 1–5</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px" id="bank-sub"></p>
+      <div class="bank-toolbar">
+        <select id="bank-ch" class="search-input" onchange="UI.bankReset()"></select>
+        <select id="bank-level" class="search-input" onchange="UI.bankReset()">
+          <option value="all">Mọi mức độ</option>
+          <option value="1">Nhận biết</option>
+          <option value="2">Thông hiểu</option>
+          <option value="3">Vận dụng / Bài tập</option>
+        </select>
+        <select id="bank-status" class="search-input" onchange="UI.bankReset()">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="mistake">Đang làm sai</option>
+          <option value="unseen">Chưa làm lần nào</option>
+        </select>
+        <input id="bank-search" class="search-input" style="flex:1;min-width:220px" placeholder="Tìm theo từ khoá (không cần dấu)…" oninput="UI.bankSearchDebounced()">
+        <label style="display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="bank-show-ans" checked onchange="UI.renderBank()"> Hiện đáp án</label>
+        <button class="btn btn-primary btn-sm" onclick="UI.practiceBankFilter()">Luyện các câu đang lọc</button>
+      </div>
+      <div id="bank-count" style="font-size:.84rem;color:var(--muted);margin-bottom:12px"></div>
+      <div id="bank-list"></div>
+      <div class="pager" id="bank-pager"></div>
+    </section>
+
+    <!-- 6. SỔ TAY CÂU SAI -->
+    <section id="view-mistakes" class="view-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2 style="font-size:1.3rem">Sổ tay câu sai</h2>
+          <p style="color:var(--muted);font-size:.88rem">Tự ghi nhận câu làm sai / bỏ trống, và tự xoá khỏi sổ tay khi bạn trả lời đúng lại.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <select id="mistakes-ch" class="search-input" onchange="UI.renderMistakes()"></select>
+          <button class="btn btn-primary btn-sm" onclick="UI.practiceMistakes()">Luyện các câu sai</button>
+          <button class="btn btn-outline btn-sm" onclick="UI.clearMistakes()">Xoá danh sách</button>
+        </div>
+      </div>
+      <div id="mistakes-list"></div>
+    </section>
+
+    <!-- 7. LỊCH SỬ -->
+    <section id="view-history" class="view-panel">
+      <h2 style="font-size:1.3rem;margin-bottom:16px">Lịch sử các lần làm bài</h2>
+      <div class="card table-container">
+        <table>
+          <thead><tr><th>Thời gian</th><th>Chế độ</th><th>Phạm vi</th><th>Số câu</th><th>Đúng</th><th>Điểm</th><th>Thời gian làm</th><th></th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel" onclick="UI.closeModal()">Hủy</button>
+        <button class="btn btn-primary" id="modal-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DỮ LIỆU: mỗi chương một file trong thư mục data/ (đường dẫn tương đối — chạy được cả offline lẫn GitHub Pages) -->
+  <script src="./data/chapters.js"></script>
+  <script src="./data/chuong-1.js"></script>
+  <script src="./data/chuong-2.js"></script>
+  <script src="./data/chuong-3.js"></script>
+  <script src="./data/chuong-4.js"></script>
+  <script src="./data/chuong-5.js"></script>
+  <script src="./data/handbook.js"></script>
+  <script src="./data/explanations.js"></script>
+  <!-- LOGIC -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/ui.js"></script>
+</body>
+</html>
